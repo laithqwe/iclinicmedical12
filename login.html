@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل دخول الموظف</title>
+<style>
+body { font-family: Arial, sans-serif; direction: rtl; padding:50px; text-align:center; background:#f0f0f0;}
+form { background:white; padding:30px; border-radius:10px; display:inline-block; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+input, button { display:block; width:250px; padding:10px; margin:10px auto; border-radius:5px; border:1px solid #ccc; }
+button { background:#007BFF; color:white; border:none; cursor:pointer; }
+button:hover { background:#0056b3; }
+</style>
+</head>
+<body>
+
+<h1>تسجيل دخول الموظف</h1>
+<form id="loginForm">
+  <input type="text" id="username" placeholder="اسم المستخدم">
+  <input type="password" id="password" placeholder="كلمة المرور">
+  <button type="submit">دخول</button>
+</form>
+
+<script>
+const STAFF_USER = "admin"; // اسم المستخدم
+const STAFF_PASS = "admin321";     // كلمة المرور
+
+document.getElementById('loginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const user = document.getElementById('username').value.trim();
+  const pass = document.getElementById('password').value.trim();
+  if(user===STAFF_USER && pass===STAFF_PASS){
+    // تحويل إلى صفحة الموظف
+    window.location.href="staff.html";
+  } else {
+    alert("اسم المستخدم أو كلمة المرور غير صحيحة");
+  }
+});
+</script>
+
+</body>
+</html>
